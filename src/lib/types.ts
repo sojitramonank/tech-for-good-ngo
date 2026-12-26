@@ -1,0 +1,7 @@
+export interface Organization {id:string;name:string;country:string|null;city:string|null;website:string|null;cause:string|null;verification_status:string;notes:string|null;checked_at:string|null}
+export interface Opportunity {id:string;organization_id:string;title:string;description:string|null;status:string;evidence_type:string|null;source_url:string;application_url:string|null;hours_min:number|null;hours_max:number|null;remote_eligibility:string|null;score:number|null;score_reason:string|null;end_date:string|null;checked_at:string|null}
+export interface Source {id:string;organization_id:string;opportunity_id:string|null;url:string;evidence:string|null;checked_at:string|null}
+export interface Outreach {id:string;opportunity_id:string;subject:string;body:string;state:string;draft_id:string|null;thread_id:string|null;approved_at:string|null;sent_at:string|null;followup_count:number;notes:string|null;created_at:string}
+export interface Project {id:string;opportunity_id:string;scope:string;weekly_hours:number|null;contributed_hours:number|null;status:string;notes:string|null}
+export interface Run {id:string;kind:string;status:string;started_at:string;ended_at:string|null;discovered:number;qualified:number;credits_used:number;notes:string|null}
+export interface DashboardData {organizations:Organization[];opportunities:Opportunity[];sources:Source[];outreach:Outreach[];projects:Project[];runs:Run[]}

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@theme inline {
+ --color-background:var(--background); --color-foreground:var(--foreground); --color-card:var(--card); --color-card-foreground:var(--foreground); --color-primary:var(--primary); --color-primary-foreground:var(--primary-foreground); --color-secondary:var(--secondary); --color-secondary-foreground:var(--foreground); --color-muted:var(--muted); --color-muted-foreground:var(--muted-foreground); --color-border:var(--border); --color-ring:var(--ring);
+}
+:root{--background:#f6f8f6;--foreground:#182923;--card:#fff;--primary:#1d6548;--primary-foreground:#fff;--secondary:#e3eee7;--muted:#eef2ef;--muted-foreground:#65746b;--border:#dfe6e0;--ring:#5e9b78;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--foreground);background:var(--background);font-synthesis:none;-webkit-font-smoothing:antialiased}
+*{border-color:var(--border)} body{margin:0;min-width:320px} button,select,summary{cursor:pointer} a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--ring);outline-offset:3px} button:disabled{cursor:not-allowed} ::selection{background:#cfebd8} 

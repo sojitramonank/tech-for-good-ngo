@@ -1,0 +1,7 @@
+import type { DashboardData, Opportunity } from "./types.ts"
+export const SAFE_MONTHLY_BUDGET=100
+export const WEEKLY_HOURS=5
+export function safeLink(value:string|null|undefined):string|null {try{const u=new URL(value??"");return u.protocol==="https:"&&!u.username&&!u.password?u.toString():null}catch{return null}}
+export function monthKey(date:Date|string){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit"}).format(new Date(date))}
+export function metrics(d:DashboardData,now=new Date()){return {organizations:d.organizations.length,qualified:d.opportunities.filter(o=>o.status==="qualified").length,drafts:d.outreach.filter(o=>o.state==="drafted"&&!o.sent_at).length,hours:d.projects.filter(p=>p.status==="active").reduce((n,p)=>n+Number(p.weekly_hours??0),0),credits:d.runs.filter(r=>monthKey(r.started_at)===monthKey(now)).reduce((n,r)=>n+Number(r.credits_used??0),0)}}
+export function filterOpportunities(d:DashboardData,query:string,status:string,country:string):Opportunity[]{const orgs=new Map(d.organizations.map(o=>[o.id,o]));const q=query.trim().toLowerCase();return d.opportunities.filter(o=>{const org=orgs.get(o.organization_id);return (status==="all"||o.status===status)&&(country==="all"||org?.country===country)&&[o.title,o.description,org?.name,org?.country,org?.cause].some(v=>String(v??"").toLowerCase().includes(q))}).sort((a,b)=>(b.score??-1)-(a.score??-1))}
